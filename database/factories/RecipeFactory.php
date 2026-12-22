@@ -28,7 +28,7 @@ class RecipeFactory extends Factory
             'user_id' => User::factory(),
             'title' => fake()->sentence(3),
             'description' => fake()->paragraph(3),
-            'photo_path' => fake()->boolean(30) ? fake()->imageUrl(640, 480, 'food') : null,
+            'photo_path' => null,
             'cook_time' => fake()->numberBetween(10, 180),
             'difficulty' => fake()->randomElement(['easy', 'medium', 'hard']),
             'servings' => fake()->numberBetween(1, 8),

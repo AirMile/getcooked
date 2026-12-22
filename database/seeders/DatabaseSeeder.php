@@ -8,14 +8,43 @@ use App\Models\Recipe;
 use App\Models\RecipeStep;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
+    /** Fictional names; user1@getcooked.test is the first one, and so on. */
+    private const USER_NAMES = [
+        'Lotte van Dijk',
+        'Daan Vermeulen',
+        'Yasmin El Idrissi',
+        'Bram Hoekstra',
+        'Noor Willems',
+        'Mateo Alvarez',
+        'Fleur Jansen',
+        'Tim de Boer',
+        'Aylin Demir',
+        'Ruben Postma',
+        'Sanne Bakker',
+        'Jayden Pinas',
+    ];
+
+    private int $datedRecipes = 0;
+
+    private int $pendingRecipes = 0;
+
     /**
-     * Seed the application's database.
+     * Seed the application's database: all or nothing, so a failed run can simply be repeated.
+     * Without touching, because new ingredients, steps and likes would reset a recipe's updated_at.
      */
     public function run(): void
+    {
+        DB::transaction(fn () => Recipe::withoutTouching(fn () => $this->seedDemoData()));
+    }
+
+    private function seedDemoData(): void
     {
         $this->command->info('🌱 Seeding GetCooked database...');
 
@@ -23,27 +52,31 @@ class DatabaseSeeder extends Seeder
         $this->command->info('Creating users...');
 
         $admin = User::factory()->create([
-            'name' => 'Admin User',
+            'name' => 'Marieke Visser',
             'email' => 'admin@getcooked.test',
             'password' => Hash::make('admin123'),
             'role' => 'admin',
+            'created_at' => now()->subDays(210),
         ]);
 
         $privateUser = User::factory()->create([
-            'name' => 'Private Cook',
+            'name' => 'Thomas Kuiper',
             'email' => 'private@getcooked.test',
             'password' => Hash::make('password'),
             'role' => 'user',
+            'created_at' => now()->subDays(203),
         ]);
 
         // Create 12 regular users
         $users = [];
-        for ($i = 1; $i <= 12; $i++) {
+        foreach (self::USER_NAMES as $index => $name) {
+            $number = $index + 1;
             $users[] = User::factory()->create([
-                'name' => "User {$i}",
-                'email' => "user{$i}@getcooked.test",
+                'name' => $name,
+                'email' => "user{$number}@getcooked.test",
                 'password' => Hash::make('password'),
                 'role' => 'user',
+                'created_at' => now()->subDays(200 - $number * 9),
             ]);
         }
 
@@ -68,7 +101,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'American',
             'category' => 'Dessert',
             'status' => 'private',
-            'photo_path' => null,
             'ingredients' => [
                 ['name' => 'Dark Chocolate', 'amount' => 200, 'unit' => 'g'],
                 ['name' => 'Flour', 'amount' => 300, 'unit' => 'g'],
@@ -93,7 +125,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'American',
             'category' => 'Dessert',
             'status' => 'private',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Apples', 'amount' => 6, 'unit' => 'pieces'],
                 ['name' => 'Pie Crust', 'amount' => 2, 'unit' => 'pieces'],
@@ -118,7 +149,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Breakfast',
             'dietary_tags' => ['vegetarian', 'gluten-free'],
             'status' => 'private',
-            'photo_path' => null,
             'ingredients' => [
                 ['name' => 'Banana', 'amount' => 1, 'unit' => 'piece'],
                 ['name' => 'Protein Powder', 'amount' => 30, 'unit' => 'g'],
@@ -141,7 +171,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Dinner',
             'dietary_tags' => ['vegetarian'],
             'status' => 'private',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Noodles', 'amount' => 200, 'unit' => 'g'],
                 ['name' => 'Garlic', 'amount' => 4, 'unit' => 'cloves'],
@@ -164,7 +193,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Lunch',
             'dietary_tags' => ['gluten-free'],
             'status' => 'private',
-            'photo_path' => null,
             'ingredients' => [
                 ['name' => 'Chicken Breast', 'amount' => 750, 'unit' => 'g'],
                 ['name' => 'Rice', 'amount' => 400, 'unit' => 'g'],
@@ -192,7 +220,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Lunch',
             'dietary_tags' => ['gluten-free'],
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Leftover Salmon', 'amount' => 150, 'unit' => 'g'],
                 ['name' => 'Cooked Rice', 'amount' => 200, 'unit' => 'g'],
@@ -220,7 +247,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Dinner',
             'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Pasta', 'amount' => 400, 'unit' => 'g'],
                 ['name' => 'Tomato Paste', 'amount' => 100, 'unit' => 'g'],
@@ -247,7 +273,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Breakfast',
             'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Flour', 'amount' => 250, 'unit' => 'g'],
                 ['name' => 'Buttermilk', 'amount' => 300, 'unit' => 'ml'],
@@ -272,7 +297,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'Thai',
             'category' => 'Dinner',
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Rice Noodles', 'amount' => 400, 'unit' => 'g'],
                 ['name' => 'Shrimp', 'amount' => 300, 'unit' => 'g'],
@@ -298,7 +322,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'Japanese',
             'category' => 'Dinner',
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Chicken Breast', 'amount' => 600, 'unit' => 'g'],
                 ['name' => 'Panko Breadcrumbs', 'amount' => 150, 'unit' => 'g'],
@@ -323,7 +346,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'Mexican',
             'category' => 'Dinner',
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Ground Beef', 'amount' => 500, 'unit' => 'g'],
                 ['name' => 'Taco Seasoning', 'amount' => 2, 'unit' => 'tbsp'],
@@ -350,7 +372,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Salad',
             'dietary_tags' => ['vegetarian', 'gluten-free'],
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Tomatoes', 'amount' => 4, 'unit' => 'pieces'],
                 ['name' => 'Cucumber', 'amount' => 1, 'unit' => 'piece'],
@@ -377,7 +398,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Lunch',
             'dietary_tags' => ['vegan', 'gluten-free'],
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Quinoa', 'amount' => 200, 'unit' => 'g'],
                 ['name' => 'Chickpeas', 'amount' => 400, 'unit' => 'g'],
@@ -403,7 +423,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Dessert',
             'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Dark Chocolate', 'amount' => 200, 'unit' => 'g'],
                 ['name' => 'Butter', 'amount' => 150, 'unit' => 'g'],
@@ -429,7 +448,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'Korean',
             'category' => 'Dinner',
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Rice', 'amount' => 400, 'unit' => 'g'],
                 ['name' => 'Beef', 'amount' => 300, 'unit' => 'g'],
@@ -455,7 +473,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'Mexican',
             'category' => 'Dinner',
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Chicken Breast', 'amount' => 500, 'unit' => 'g'],
                 ['name' => 'Tortillas', 'amount' => 8, 'unit' => 'pieces'],
@@ -480,7 +497,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'Spanish',
             'category' => 'Dinner',
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Paella Rice', 'amount' => 400, 'unit' => 'g'],
                 ['name' => 'Chicken Thighs', 'amount' => 400, 'unit' => 'g'],
@@ -507,7 +523,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Dinner',
             'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Feta Cheese', 'amount' => 400, 'unit' => 'g'],
                 ['name' => 'Cherry Tomatoes', 'amount' => 500, 'unit' => 'g'],
@@ -533,7 +548,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'Thai',
             'category' => 'Dinner',
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Green Curry Paste', 'amount' => 3, 'unit' => 'tbsp'],
                 ['name' => 'Coconut Milk', 'amount' => 400, 'unit' => 'ml'],
@@ -559,7 +573,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Breakfast',
             'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Flour', 'amount' => 300, 'unit' => 'g'],
                 ['name' => 'Milk', 'amount' => 400, 'unit' => 'ml'],
@@ -584,7 +597,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'Chinese',
             'category' => 'Dinner',
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Chicken Breast', 'amount' => 500, 'unit' => 'g'],
                 ['name' => 'Peanuts', 'amount' => 100, 'unit' => 'g'],
@@ -610,7 +622,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Dessert',
             'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Mascarpone', 'amount' => 500, 'unit' => 'g'],
                 ['name' => 'Ladyfinger Cookies', 'amount' => 300, 'unit' => 'g'],
@@ -637,7 +648,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Breakfast',
             'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Eggs', 'amount' => 8, 'unit' => 'pieces'],
                 ['name' => 'English Muffins', 'amount' => 4, 'unit' => 'pieces'],
@@ -663,7 +673,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'Mexican',
             'category' => 'Snack',
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Tortilla Chips', 'amount' => 400, 'unit' => 'g'],
                 ['name' => 'Cheese', 'amount' => 300, 'unit' => 'g'],
@@ -690,7 +699,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Dessert',
             'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Flour', 'amount' => 250, 'unit' => 'g'],
                 ['name' => 'Matcha Powder', 'amount' => 3, 'unit' => 'tbsp'],
@@ -720,7 +728,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'Italian',
             'category' => 'Dinner',
             'status' => 'pending',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Spaghetti', 'amount' => 400, 'unit' => 'g'],
                 ['name' => 'Guanciale', 'amount' => 150, 'unit' => 'g'],
@@ -745,7 +752,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'Mexican',
             'category' => 'Dinner',
             'status' => 'pending',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Beef Chuck', 'amount' => 1500, 'unit' => 'g'],
                 ['name' => 'Dried Chilies', 'amount' => 8, 'unit' => 'pieces'],
@@ -770,7 +776,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'Chinese',
             'category' => 'Dinner',
             'status' => 'pending',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Cooked Rice', 'amount' => 600, 'unit' => 'g'],
                 ['name' => 'Shrimp', 'amount' => 300, 'unit' => 'g'],
@@ -797,7 +802,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Breakfast',
             'dietary_tags' => ['vegetarian'],
             'status' => 'pending',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Bread', 'amount' => 8, 'unit' => 'slices'],
                 ['name' => 'Eggs', 'amount' => 4, 'unit' => 'pieces'],
@@ -823,7 +827,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Salad',
             'dietary_tags' => ['vegetarian', 'gluten-free'],
             'status' => 'pending',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Fresh Mozzarella', 'amount' => 400, 'unit' => 'g'],
                 ['name' => 'Tomatoes', 'amount' => 4, 'unit' => 'pieces'],
@@ -849,7 +852,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Lunch',
             'dietary_tags' => ['vegan', 'gluten-free'],
             'status' => 'pending',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Chickpeas', 'amount' => 400, 'unit' => 'g'],
                 ['name' => 'Quinoa', 'amount' => 200, 'unit' => 'g'],
@@ -874,7 +876,6 @@ class DatabaseSeeder extends Seeder
             'cuisine' => 'Chinese',
             'category' => 'Appetizer',
             'status' => 'pending',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Ground Chicken', 'amount' => 500, 'unit' => 'g'],
                 ['name' => 'Dumpling Wrappers', 'amount' => 50, 'unit' => 'pieces'],
@@ -904,7 +905,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Breakfast',
             'status' => 'rejected',
             'rejection_reason' => 'Recipe description is too brief and lacks detailed instructions. Please provide more information about cooking techniques and tips.',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Eggs', 'amount' => 2, 'unit' => 'pieces'],
                 ['name' => 'Butter', 'amount' => 1, 'unit' => 'tbsp'],
@@ -925,7 +925,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Snack',
             'status' => 'rejected',
             'rejection_reason' => 'This recipe does not meet quality standards. Microwave pizza is not suitable for our platform focused on proper cooking techniques.',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Frozen Pizza', 'amount' => 1, 'unit' => 'piece'],
             ],
@@ -945,7 +944,6 @@ class DatabaseSeeder extends Seeder
             'category' => 'Other',
             'status' => 'rejected',
             'rejection_reason' => 'This is not a recipe. Please submit actual cooking recipes with meaningful ingredients and preparation steps.',
-            'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
                 ['name' => 'Water', 'amount' => 500, 'unit' => 'ml'],
             ],
@@ -1037,12 +1035,41 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
+     * Copy the demo photo of a recipe to the public disk, where uploads live too.
+     * Recipes without a file in database/seeders/photos get no photo.
+     */
+    private function storeDemoPhoto(string $title): ?string
+    {
+        $source = database_path('seeders/photos/' . Str::slug($title) . '.jpg');
+
+        if (!is_file($source)) {
+            return null;
+        }
+
+        $path = 'recipes/demo/' . basename($source);
+
+        if (!Storage::disk('public')->put($path, file_get_contents($source))) {
+            throw new \RuntimeException("Could not store demo photo {$path}");
+        }
+
+        return $path;
+    }
+
+    /**
      * Helper method to create a recipe with ingredients and steps
      */
     private function createRecipe(User $user, array $data): Recipe
     {
+        // Spread the dates, all after the last sign-up. The first recipes are the newest, so the
+        // lists show them first; pending recipes were submitted in the last few days.
+        $createdAt = $data['status'] === 'pending'
+            ? now()->subHours(++$this->pendingRecipes * 7)
+            : now()->subDays(6 + ++$this->datedRecipes * 2);
+
         $recipe = Recipe::factory()->create([
             'user_id' => $user->id,
+            'created_at' => $createdAt,
+            'updated_at' => $createdAt,
             'title' => $data['title'],
             'description' => $data['description'],
             'cook_time' => $data['cook_time'],
@@ -1053,7 +1080,7 @@ class DatabaseSeeder extends Seeder
             'dietary_tags' => $data['dietary_tags'] ?? null,
             'status' => $data['status'],
             'rejection_reason' => $data['rejection_reason'] ?? null,
-            'photo_path' => $data['photo_path'] ?? null,
+            'photo_path' => $this->storeDemoPhoto($data['title']),
         ]);
 
         // Add ingredients

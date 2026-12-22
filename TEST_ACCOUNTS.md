@@ -6,9 +6,9 @@ Deze file bevat alle test accounts die worden aangemaakt door de database seeder
 
 **Voor het beheren van recepten en gebruikers**
 
-| Email | Wachtwoord | Rol | Recepten |
-|-------|------------|-----|----------|
-| admin@getcooked.test | admin123 | admin | 0 |
+| Naam | Email | Wachtwoord | Rol | Recepten |
+|------|-------|------------|-----|----------|
+| Marieke Visser | admin@getcooked.test | admin123 | admin | 0 |
 
 **Wat kun je als admin:**
 - Goedkeuren of afkeuren van pending recepten
@@ -21,15 +21,15 @@ Deze file bevat alle test accounts die worden aangemaakt door de database seeder
 
 **Gebruiker met alleen private recepten**
 
-| Email | Wachtwoord | Rol | Private Recepten |
-|-------|------------|-----|------------------|
-| private@getcooked.test | password | user | 5 |
+| Naam | Email | Wachtwoord | Rol | Private Recepten |
+|------|-------|------------|-----|------------------|
+| Thomas Kuiper | private@getcooked.test | password | user | 5 |
 
 **Private recepten van deze gebruiker:**
 1. My Secret Chocolate Cake (geen foto)
-2. Grandma's Apple Pie (met placeholder foto)
+2. Grandma's Apple Pie (met foto)
 3. Personal Protein Smoothie (geen foto)
-4. Quick Garlic Noodles (met placeholder foto)
+4. Quick Garlic Noodles (geen foto)
 5. Meal Prep Chicken Bowl (geen foto)
 
 ---
@@ -38,20 +38,20 @@ Deze file bevat alle test accounts die worden aangemaakt door de database seeder
 
 **12 gebruikers die public recepten hebben gemaakt**
 
-| Email | Wachtwoord | Rol |
-|-------|------------|-----|
-| user1@getcooked.test | password | user |
-| user2@getcooked.test | password | user |
-| user3@getcooked.test | password | user |
-| user4@getcooked.test | password | user |
-| user5@getcooked.test | password | user |
-| user6@getcooked.test | password | user |
-| user7@getcooked.test | password | user |
-| user8@getcooked.test | password | user |
-| user9@getcooked.test | password | user |
-| user10@getcooked.test | password | user |
-| user11@getcooked.test | password | user |
-| user12@getcooked.test | password | user |
+| Naam | Email | Wachtwoord | Rol |
+|------|-------|------------|-----|
+| Lotte van Dijk | user1@getcooked.test | password | user |
+| Daan Vermeulen | user2@getcooked.test | password | user |
+| Yasmin El Idrissi | user3@getcooked.test | password | user |
+| Bram Hoekstra | user4@getcooked.test | password | user |
+| Noor Willems | user5@getcooked.test | password | user |
+| Mateo Alvarez | user6@getcooked.test | password | user |
+| Fleur Jansen | user7@getcooked.test | password | user |
+| Tim de Boer | user8@getcooked.test | password | user |
+| Aylin Demir | user9@getcooked.test | password | user |
+| Ruben Postma | user10@getcooked.test | password | user |
+| Sanne Bakker | user11@getcooked.test | password | user |
+| Jayden Pinas | user12@getcooked.test | password | user |
 
 ---
 
@@ -73,8 +73,8 @@ Deze file bevat alle test accounts die worden aangemaakt door de database seeder
 - 30-50 saved recipes (favorites) verdeeld over alle users
 
 **Foto's:**
-- Alle public recepten hebben faker placeholder images
-- Private recepten: 50% met placeholder, 50% zonder
+- Alle approved, pending en rejected recepten hebben een foto uit `database/seeders/photos` (bronnen: `CREDITS.md` aldaar)
+- Private recepten: 1 met foto, 4 zonder
 
 ---
 
@@ -146,7 +146,6 @@ php artisan migrate:fresh --seed
 2. Browse door de 20 approved recepten
 3. Bekijk de 7 pending recepten (admin panel)
 4. Keur recepten goed of af
-5. Upload echte images bij je favoriete recepten via edit functie
 
 ### 3. Als Private User
 1. Login met private@getcooked.test / password
@@ -172,8 +171,7 @@ php artisan migrate:fresh --seed
 5. **Rejected recepten** - Laat zien waarom recepten worden afgekeurd
 
 **Voor de beste presentatie:**
-- Upload echte food images bij de top 10 populairste approved recepten
-- De placeholders zijn nu faker URLs, dus je kunt zelf kiezen welke recepten images krijgen
+- De demorecepten hebben al foto's; je hoeft zelf niets te uploaden
 - Focus op de recepten met de meeste likes voor je demonstratie
 
 ---

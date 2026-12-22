@@ -50,6 +50,8 @@ php artisan serve
 
 Open [localhost:8000](http://localhost:8000). The seeder creates local demo accounts, listed in [TEST_ACCOUNTS.md](TEST_ACCOUNTS.md). Never use them on a public server.
 
+The demo photos come from Wikimedia Commons; authors and licenses are listed in [CREDITS.md](database/seeders/photos/CREDITS.md).
+
 ## Documentation
 
 - [Architecture](docs/architecture.md)
