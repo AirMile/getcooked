@@ -207,7 +207,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // ============================================
-        // APPROVED RECIPES (20) - Public and visible
+        // APPROVED RECIPES (18) - Public and visible
         // ============================================
 
         $recipes[] = $this->createRecipe($users[0], [
@@ -334,31 +334,6 @@ class DatabaseSeeder extends Seeder
                 'Coat each chicken piece in flour, egg, then panko.',
                 'Deep fry at 180°C for 5-6 minutes until golden and cooked through.',
                 'Slice and serve with shredded cabbage and tonkatsu sauce.',
-            ],
-        ]);
-
-        $recipes[] = $this->createRecipe($users[5], [
-            'title' => 'Beef Tacos with Fresh Salsa',
-            'description' => 'Delicious street-style tacos with seasoned beef and homemade pico de gallo.',
-            'cook_time' => 25,
-            'servings' => 6,
-            'difficulty' => 'easy',
-            'cuisine' => 'Mexican',
-            'category' => 'Dinner',
-            'status' => 'approved',
-            'ingredients' => [
-                ['name' => 'Ground Beef', 'amount' => 500, 'unit' => 'g'],
-                ['name' => 'Taco Seasoning', 'amount' => 2, 'unit' => 'tbsp'],
-                ['name' => 'Corn Tortillas', 'amount' => 12, 'unit' => 'pieces'],
-                ['name' => 'Tomatoes', 'amount' => 3, 'unit' => 'pieces'],
-                ['name' => 'Cilantro', 'amount' => 30, 'unit' => 'g'],
-            ],
-            'steps' => [
-                'Brown ground beef, breaking it up as it cooks. Drain fat.',
-                'Add taco seasoning and water, simmer for 5 minutes.',
-                'Dice tomatoes, onions, cilantro for salsa. Add lime juice.',
-                'Warm tortillas over open flame until lightly charred.',
-                'Assemble tacos with beef, salsa, and your favorite toppings.',
             ],
         ]);
 
@@ -510,32 +485,6 @@ class DatabaseSeeder extends Seeder
                 'Stir in rice, saffron, and paprika. Toast for 2 minutes.',
                 'Pour in hot stock and arrange shrimp on top.',
                 'Simmer without stirring for 20-25 minutes until rice is tender.',
-            ],
-        ]);
-
-        $recipes[] = $this->createRecipe($users[0], [
-            'title' => 'Baked Feta Pasta',
-            'description' => 'The viral TikTok recipe! Baked feta with cherry tomatoes creates a creamy sauce.',
-            'cook_time' => 35,
-            'servings' => 4,
-            'difficulty' => 'easy',
-            'cuisine' => 'Greek',
-            'category' => 'Dinner',
-            'dietary_tags' => ['vegetarian'],
-            'status' => 'approved',
-            'ingredients' => [
-                ['name' => 'Feta Cheese', 'amount' => 400, 'unit' => 'g'],
-                ['name' => 'Cherry Tomatoes', 'amount' => 500, 'unit' => 'g'],
-                ['name' => 'Pasta', 'amount' => 400, 'unit' => 'g'],
-                ['name' => 'Olive Oil', 'amount' => 60, 'unit' => 'ml'],
-                ['name' => 'Garlic', 'amount' => 4, 'unit' => 'cloves'],
-            ],
-            'steps' => [
-                'Place feta block in center of baking dish, surround with cherry tomatoes.',
-                'Drizzle everything with olive oil, add garlic cloves.',
-                'Bake at 200°C for 30 minutes until tomatoes burst.',
-                'Meanwhile, cook pasta according to package instructions.',
-                'Mash feta and tomatoes together, toss with pasta and fresh basil.',
             ],
         ]);
 
@@ -716,32 +665,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // ============================================
-        // PENDING RECIPES (7) - Waiting for approval
+        // PENDING RECIPES (6) - Waiting for approval
         // ============================================
-
-        $recipes[] = $this->createRecipe($users[8], [
-            'title' => 'Classic Carbonara',
-            'description' => 'Authentic Italian carbonara with guanciale, eggs, and pecorino.',
-            'cook_time' => 25,
-            'servings' => 4,
-            'difficulty' => 'medium',
-            'cuisine' => 'Italian',
-            'category' => 'Dinner',
-            'status' => 'pending',
-            'ingredients' => [
-                ['name' => 'Spaghetti', 'amount' => 400, 'unit' => 'g'],
-                ['name' => 'Guanciale', 'amount' => 150, 'unit' => 'g'],
-                ['name' => 'Eggs', 'amount' => 4, 'unit' => 'pieces'],
-                ['name' => 'Pecorino Romano', 'amount' => 100, 'unit' => 'g'],
-            ],
-            'steps' => [
-                'Cook spaghetti in salted boiling water until al dente.',
-                'Dice and render guanciale until crispy.',
-                'Mix egg yolks with grated pecorino.',
-                'Toss hot pasta with guanciale off heat, then add egg mixture.',
-                'Use pasta water to create creamy sauce. Serve immediately.',
-            ],
-        ]);
 
         $recipes[] = $this->createRecipe($users[9], [
             'title' => 'Birria Tacos',
@@ -962,8 +887,8 @@ class DatabaseSeeder extends Seeder
         $approvedRecipes = collect($recipes)->where('status', 'approved');
         $likeCount = 0;
 
-        // Viral recipes get lots of likes (Emily Mariko, Gigi Hadid, Baked Feta)
-        foreach ($approvedRecipes->take(3) as $recipe) {
+        // Viral recipes get lots of likes (Emily Mariko, Gigi Hadid)
+        foreach ($approvedRecipes->take(2) as $recipe) {
             $shuffledUsers = collect($users)->shuffle()->take(8);
             foreach ($shuffledUsers as $user) {
                 Like::create([
@@ -977,7 +902,7 @@ class DatabaseSeeder extends Seeder
         }
 
         // Other recipes get moderate likes
-        foreach ($approvedRecipes->skip(3) as $recipe) {
+        foreach ($approvedRecipes->skip(2) as $recipe) {
             $numLikes = rand(3, 6);
             $shuffledUsers = collect($users)->shuffle()->take($numLikes);
             foreach ($shuffledUsers as $user) {

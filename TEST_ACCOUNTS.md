@@ -60,15 +60,15 @@ Deze file bevat alle test accounts die worden aangemaakt door de database seeder
 **Na het runnen van de seeder heb je:**
 
 - **Totaal users:** 14 (1 admin + 1 private user + 12 regular users)
-- **Totaal recepten:** 35
+- **Totaal recepten:** 32
   - Private: 5 recepten
-  - Approved: 20 recepten (zichtbaar voor iedereen)
-  - Pending: 7 recepten (wachten op admin goedkeuring)
+  - Approved: 18 recepten (zichtbaar voor iedereen)
+  - Pending: 6 recepten (wachten op admin goedkeuring)
   - Rejected: 3 recepten (afgekeurd met reden)
 
 **Interacties:**
 - ~100-150 likes en dislikes op approved recepten
-- Viral recepten (Emily Mariko, Gigi Hadid, Baked Feta) hebben 80%+ like ratio
+- Viral recepten (Emily Mariko, Gigi Hadid) hebben 80%+ like ratio
 - Andere recepten hebben 70%+ like ratio
 - 30-50 saved recipes (favorites) verdeeld over alle users
 
@@ -80,51 +80,48 @@ Deze file bevat alle test accounts die worden aangemaakt door de database seeder
 
 ## Recepten Overzicht per Status
 
-### Approved Recepten (20) - Public en zichtbaar
+### Approved Recepten (18) - Public en zichtbaar
 
 **Viral TikTok/Instagram Hits:**
 1. Emily Mariko Salmon Rice Bowl (Japanese, Lunch)
 2. Gigi Hadid Vodka Pasta (Italian, Dinner)
-3. Baked Feta Pasta (Greek, Dinner)
 
 **Breakfast:**
-4. Fluffy Buttermilk Pancakes (American)
-5. Belgian Waffles (Belgian)
-6. Eggs Benedict (American)
+3. Fluffy Buttermilk Pancakes (American)
+4. Belgian Waffles (Belgian)
+5. Eggs Benedict (American)
 
 **Asian Cuisine:**
-7. Pad Thai (Thai)
-8. Chicken Katsu (Japanese)
-9. Thai Green Curry (Thai)
-10. Korean Bibimbap (Korean)
-11. Kung Pao Chicken (Chinese)
+6. Pad Thai (Thai)
+7. Chicken Katsu (Japanese)
+8. Thai Green Curry (Thai)
+9. Korean Bibimbap (Korean)
+10. Kung Pao Chicken (Chinese)
 
 **Mexican Cuisine:**
-12. Beef Tacos with Fresh Salsa
-13. Chicken Enchiladas
-14. Loaded Nachos
+11. Chicken Enchiladas
+12. Loaded Nachos
 
 **Mediterranean:**
-15. Classic Greek Salad
-16. Spanish Paella
+13. Classic Greek Salad
+14. Spanish Paella
 
 **Vegetarian/Vegan:**
-17. Vegan Buddha Bowl (Mediterranean)
+15. Vegan Buddha Bowl (Mediterranean)
 
 **Desserts:**
-18. Fudgy Chocolate Brownies (American)
-19. Tiramisu (Italian)
-20. Matcha Green Tea Cake (Japanese)
+16. Fudgy Chocolate Brownies (American)
+17. Tiramisu (Italian)
+18. Matcha Green Tea Cake (Japanese)
 
-### Pending Recepten (7) - Wachten op goedkeuring
+### Pending Recepten (6) - Wachten op goedkeuring
 
-1. Classic Carbonara (Italian, Dinner)
-2. Birria Tacos (Mexican, Dinner - 3 uur kooktijd!)
-3. Shrimp Fried Rice (Chinese, Dinner)
-4. French Toast with Berries (French, Breakfast)
-5. Caprese Salad (Italian, Salad)
-6. Mediterranean Chickpea Bowl (Mediterranean, Lunch)
-7. Chicken Dumplings (Chinese, Appetizer)
+1. Birria Tacos (Mexican, Dinner - 3 uur kooktijd!)
+2. Shrimp Fried Rice (Chinese, Dinner)
+3. French Toast with Berries (French, Breakfast)
+4. Caprese Salad (Italian, Salad)
+5. Mediterranean Chickpea Bowl (Mediterranean, Lunch)
+6. Chicken Dumplings (Chinese, Appetizer)
 
 ### Rejected Recepten (3) - Afgekeurd
 
@@ -143,8 +140,8 @@ php artisan migrate:fresh --seed
 
 ### 2. Als Admin
 1. Login met admin@getcooked.test / admin123
-2. Browse door de 20 approved recepten
-3. Bekijk de 7 pending recepten (admin panel)
+2. Browse door de 18 approved recepten
+3. Bekijk de 6 pending recepten (admin panel)
 4. Keur recepten goed of af
 
 ### 3. Als Private User
