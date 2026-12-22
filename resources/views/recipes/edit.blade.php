@@ -15,12 +15,13 @@
 
                 <div class="flex items-center gap-2">
                     {{-- Toggle Privacy Button --}}
+                    @if(in_array($recipe->status, ['private', 'approved']))
                     <form method="POST" action="{{ route('recipes.toggle-privacy', $recipe) }}" class="inline">
                         @csrf
                         <button type="submit"
                                 class="inline-flex items-center gap-2 px-4 py-2 border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 rounded-md transition-colors duration-base text-sm font-medium"
-                                title="{{ $recipe->is_private ? 'Make Public' : 'Make Private' }}">
-                            @if($recipe->is_private)
+                                title="{{ $recipe->status === 'private' ? 'Make Public' : 'Make Private' }}">
+                            @if($recipe->status === 'private')
                                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                     <path d="M10 2a5 5 0 00-5 5v2a2 2 0 00-2 2v5a2 2 0 002 2h10a2 2 0 002-2v-5a2 2 0 00-2-2H7V7a3 3 0 015.905-.75 1 1 0 001.937-.5A5.002 5.002 0 0010 2z"/>
                                 </svg>
@@ -34,6 +35,7 @@
                             @endif
                         </button>
                     </form>
+                    @endif
 
                     {{-- Delete Button --}}
                     <form method="POST" action="{{ route('recipes.destroy', $recipe) }}" class="inline" onsubmit="return confirm('Are you sure you want to delete this recipe? This action cannot be undone.');">

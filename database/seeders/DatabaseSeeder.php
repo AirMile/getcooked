@@ -116,7 +116,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'easy',
             'cuisine' => 'American',
             'category' => 'Breakfast',
-            'dietary_tags' => json_encode(['vegetarian', 'gluten-free']),
+            'dietary_tags' => ['vegetarian', 'gluten-free'],
             'status' => 'private',
             'photo_path' => null,
             'ingredients' => [
@@ -139,7 +139,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'easy',
             'cuisine' => 'Asian',
             'category' => 'Dinner',
-            'dietary_tags' => json_encode(['vegetarian']),
+            'dietary_tags' => ['vegetarian'],
             'status' => 'private',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -162,7 +162,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'easy',
             'cuisine' => 'American',
             'category' => 'Lunch',
-            'dietary_tags' => json_encode(['gluten-free']),
+            'dietary_tags' => ['gluten-free'],
             'status' => 'private',
             'photo_path' => null,
             'ingredients' => [
@@ -190,7 +190,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'easy',
             'cuisine' => 'Japanese',
             'category' => 'Lunch',
-            'dietary_tags' => json_encode(['gluten-free']),
+            'dietary_tags' => ['gluten-free'],
             'status' => 'approved',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -218,7 +218,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'medium',
             'cuisine' => 'Italian',
             'category' => 'Dinner',
-            'dietary_tags' => json_encode(['vegetarian']),
+            'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -245,7 +245,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'easy',
             'cuisine' => 'American',
             'category' => 'Breakfast',
-            'dietary_tags' => json_encode(['vegetarian']),
+            'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -348,7 +348,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'easy',
             'cuisine' => 'Greek',
             'category' => 'Salad',
-            'dietary_tags' => json_encode(['vegetarian', 'gluten-free']),
+            'dietary_tags' => ['vegetarian', 'gluten-free'],
             'status' => 'approved',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -375,7 +375,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'easy',
             'cuisine' => 'Mediterranean',
             'category' => 'Lunch',
-            'dietary_tags' => json_encode(['vegan', 'gluten-free']),
+            'dietary_tags' => ['vegan', 'gluten-free'],
             'status' => 'approved',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -401,7 +401,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'easy',
             'cuisine' => 'American',
             'category' => 'Dessert',
-            'dietary_tags' => json_encode(['vegetarian']),
+            'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -505,7 +505,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'easy',
             'cuisine' => 'Greek',
             'category' => 'Dinner',
-            'dietary_tags' => json_encode(['vegetarian']),
+            'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -557,7 +557,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'easy',
             'cuisine' => 'Belgian',
             'category' => 'Breakfast',
-            'dietary_tags' => json_encode(['vegetarian']),
+            'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -608,7 +608,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'medium',
             'cuisine' => 'Italian',
             'category' => 'Dessert',
-            'dietary_tags' => json_encode(['vegetarian']),
+            'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -635,7 +635,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'hard',
             'cuisine' => 'American',
             'category' => 'Breakfast',
-            'dietary_tags' => json_encode(['vegetarian']),
+            'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -688,7 +688,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'medium',
             'cuisine' => 'Japanese',
             'category' => 'Dessert',
-            'dietary_tags' => json_encode(['vegetarian']),
+            'dietary_tags' => ['vegetarian'],
             'status' => 'approved',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -795,7 +795,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'easy',
             'cuisine' => 'French',
             'category' => 'Breakfast',
-            'dietary_tags' => json_encode(['vegetarian']),
+            'dietary_tags' => ['vegetarian'],
             'status' => 'pending',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -821,7 +821,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'easy',
             'cuisine' => 'Italian',
             'category' => 'Salad',
-            'dietary_tags' => json_encode(['vegetarian', 'gluten-free']),
+            'dietary_tags' => ['vegetarian', 'gluten-free'],
             'status' => 'pending',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [
@@ -847,7 +847,7 @@ class DatabaseSeeder extends Seeder
             'difficulty' => 'easy',
             'cuisine' => 'Mediterranean',
             'category' => 'Lunch',
-            'dietary_tags' => json_encode(['vegan', 'gluten-free']),
+            'dietary_tags' => ['vegan', 'gluten-free'],
             'status' => 'pending',
             'photo_path' => fake()->imageUrl(640, 480, 'food', true),
             'ingredients' => [

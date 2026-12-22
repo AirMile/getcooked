@@ -45,6 +45,17 @@
                 <div class="mb-6"></div>
             @endif
 
+            {{-- Messages after an action --}}
+            @if(session('error') || $errors->has('spam_check'))
+                <div class="mb-6 p-4 bg-red-100 text-red-700 rounded-md" role="alert">
+                    {{ session('error') ?? $errors->first('spam_check') }}
+                </div>
+            @elseif(session('success'))
+                <div class="mb-6 p-4 bg-green-100 text-green-700 rounded-md" role="status">
+                    {{ session('success') }}
+                </div>
+            @endif
+
             {{-- Back button and Actions --}}
             <div class="mb-6 flex items-center justify-between px-4 sm:px-0">
                 <button onclick="

@@ -8,6 +8,7 @@ use App\Http\Requests\StoreRecipeRequest;
 use App\Http\Requests\UpdateRecipeRequest;
 use App\Rules\HasApprovedRecipeOrNoPendingRecipe;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Storage;
 
 class RecipeController extends Controller
@@ -247,13 +248,7 @@ class RecipeController extends Controller
     {
         $this->authorize('submitForApproval', $recipe);
 
-        // Validate spam prevention (only for non-verified users)
-        if (!$request->user()->is_verified) {
-            $request->merge([self::SPAM_CHECK_FIELD => 'check']); // Add dummy value for validation
-            $request->validate([
-                self::SPAM_CHECK_FIELD => [new HasApprovedRecipeOrNoPendingRecipe],
-            ]);
-        }
+        $this->checkPendingLimit($request);
 
         if ($recipe->submitForApproval()) {
             return back()->with('success', 'Recipe submitted for approval!');
@@ -342,21 +337,50 @@ class RecipeController extends Controller
 
     /**
      * Toggle recipe privacy (private/public).
+     * Going public follows the same approval rules as submit().
      */
-    public function togglePrivacy(Recipe $recipe)
+    public function togglePrivacy(Request $request, Recipe $recipe)
     {
         $this->authorize('update', $recipe);
 
+        // Not back(): a pending recipe has no edit page, and only the detail page shows messages
+        $detailPage = route('recipes.show', $recipe);
+
+        if ($recipe->status === 'approved') {
+            $recipe->update(['status' => 'private']);
+
+            return redirect($detailPage)->with('success', 'Recipe is now private');
+        }
+
+        if ($recipe->status !== 'private') {
+            return redirect($detailPage)->with('error', 'Failed to toggle recipe privacy');
+        }
+
+        $this->checkPendingLimit($request, $detailPage);
+        $recipe->submitForApproval();
+
+        return redirect($detailPage)->with('success', $recipe->status === 'approved'
+            ? 'Recipe is now public'
+            : 'Recipe submitted for approval!');
+    }
+
+    /**
+     * Unverified users without an approved recipe may have only one pending recipe.
+     */
+    private function checkPendingLimit(Request $request, ?string $redirectTo = null): void
+    {
+        if ($request->user()->is_verified) {
+            return;
+        }
+
+        $request->merge([self::SPAM_CHECK_FIELD => 'check']); // Add dummy value for validation
+
         try {
-            $recipe->togglePrivacy();
-
-            $message = $recipe->is_private
-                ? 'Recipe is now private'
-                : 'Recipe is now public (pending approval)';
-
-            return back()->with('success', $message);
-        } catch (\Exception $e) {
-            return back()->with('error', 'Failed to toggle recipe privacy');
+            $request->validate([
+                self::SPAM_CHECK_FIELD => [new HasApprovedRecipeOrNoPendingRecipe],
+            ]);
+        } catch (ValidationException $e) {
+            throw $redirectTo ? $e->redirectTo($redirectTo) : $e;
         }
     }
 }

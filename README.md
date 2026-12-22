@@ -50,11 +50,6 @@ php artisan serve
 
 Open [localhost:8000](http://localhost:8000). The seeder creates local demo accounts, listed in [TEST_ACCOUNTS.md](TEST_ACCOUNTS.md). Never use them on a public server.
 
-## Known issues
-
-- With the demo data, the meal type, cuisine and dietary tag filters return no results.
-- Demo recipes with dietary tags give an error on their detail page.
-
 ## Documentation
 
 - [Architecture](docs/architecture.md)

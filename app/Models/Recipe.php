@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Facades\DB;
 
 class Recipe extends Model
 {
@@ -157,7 +158,7 @@ class Recipe extends Model
         }
 
         $mealTypes = is_array($mealTypes) ? $mealTypes : [$mealTypes];
-        return $query->whereIn('category', $mealTypes);
+        return $this->whereInIgnoringCase($query, 'category', $mealTypes);
     }
 
     /**
@@ -170,7 +171,17 @@ class Recipe extends Model
         }
 
         $cuisines = is_array($cuisines) ? $cuisines : [$cuisines];
-        return $query->whereIn('cuisine_type', $cuisines);
+        return $this->whereInIgnoringCase($query, 'cuisine_type', $cuisines);
+    }
+
+    /**
+     * Match a text column against values regardless of case: filters send lowercase, stored values vary.
+     */
+    private function whereInIgnoringCase(Builder $query, string $column, array $values): Builder
+    {
+        $column = $query->getQuery()->getGrammar()->wrap($column);
+
+        return $query->whereIn(DB::raw("LOWER({$column})"), array_map('strtolower', $values));
     }
 
     /**
@@ -275,6 +286,7 @@ class Recipe extends Model
 
     /**
      * Toggle recipe privacy status between private and approved.
+     * Skips the approval queue: admin only. Owners publish through submitForApproval().
      */
     public function togglePrivacy(): bool
     {
